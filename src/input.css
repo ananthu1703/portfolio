@@ -1,0 +1,34 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body { @apply bg-white text-slate-800 font-sans antialiased; }
+  ::selection { @apply bg-brand text-white; }
+  h1, h2, h3 { @apply text-slate-900; letter-spacing: -0.015em; }
+  p, li { text-wrap: pretty; }
+  h1, h2, h3 { text-wrap: balance; }
+}
+
+@layer components {
+  .section { @apply py-20 sm:py-24; }
+  .section-label { @apply text-sm font-semibold uppercase tracking-wider text-brand; }
+  .section-title { @apply mt-2 text-3xl font-bold sm:text-4xl; }
+  .card { @apply rounded-xl border border-slate-200 bg-white p-6 sm:p-8 transition hover:border-slate-300 hover:shadow-md; }
+  .tag { @apply rounded-md bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition; }
+  .btn-primary { @apply btn bg-brand text-white hover:bg-brand-mid; }
+  .btn-outline { @apply btn border border-slate-300 bg-white text-slate-800 hover:border-slate-400 hover:bg-slate-50; }
+  .nav-link { @apply text-sm font-medium text-slate-600 hover:text-slate-900; }
+  .bullet { @apply relative pl-5 text-slate-600; }
+  .bullet::before { content: ""; @apply absolute left-0 top-[0.6em] h-1.5 w-1.5 rounded-full bg-brand; }
+  .ext { @apply inline-flex items-center gap-1 text-sm font-semibold text-brand hover:underline underline-offset-4; }
+}
+
+.reveal { opacity: 0; transform: translateY(10px); transition: opacity .6s ease, transform .6s ease; }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto; }
+}
